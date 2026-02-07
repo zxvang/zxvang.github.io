@@ -353,41 +353,173 @@
       </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects" class="section">
-      <h2>Projects</h2>
-      <div class="grid projects">
-        <article class="card">
-          <h3 class="proj-title">Homelab: Jellyfin Media Server</h3>
-          <p class="proj-desc">Repurposed hardware into a Linux box hosting Jellyfin; focused on reliability and documentation.</p>
-          <div class="tags">
-            <span class="tag">Linux</span>
-            <span class="tag">Jellyfin</span>
-            <span class="tag">Networking</span>
-          </div>
-        </article>
+<!-- Projects -->
+<section id="projects" class="section">
+  <h2>Projects</h2>
 
-        <article class="card">
-          <h3 class="proj-title">Raspberry Pi HID Device (Ethical Lab)</h3>
-          <p class="proj-desc">Configured a Pi Zero W to emulate a keyboard for controlled, educational security testing.</p>
-          <div class="tags">
-            <span class="tag">Raspberry Pi</span>
-            <span class="tag">HID</span>
-            <span class="tag">Scripting</span>
-          </div>
-        </article>
+  <!-- Tabs -->
+  <div class="project-tabs">
+    <button class="tab active" data-tab="current">Current</button>
+    <button class="tab" data-tab="planned">Planned</button>
+    <button class="tab" data-tab="completed">Completed</button>
+  </div>
 
-        <article class="card">
-          <h3 class="proj-title">Proxmox + VM Lab</h3>
-          <p class="proj-desc">Built a virtualization lab for learning: VMs, networking, snapshots, and repeatable environments.</p>
-          <div class="tags">
-            <span class="tag">Proxmox</span>
-            <span class="tag">VMs</span>
-            <span class="tag">Homelab</span>
-          </div>
-        </article>
-      </div>
-    </section>
+  <!-- CURRENT PROJECTS -->
+  <div class="tab-content active" id="current">
+    <div class="grid projects">
+
+      <article class="card project-card">
+        <img src="images/jellyfin.png" alt="Jellyfin homelab screenshot">
+        <h3 class="proj-title">Homelab: Jellyfin Media Server</h3>
+        <p class="proj-desc">
+          Linux-based Jellyfin server running in my homelab, focused on reliability,
+          networking, and maintenance.
+        </p>
+        <div class="tags">
+          <span class="tag status current">Current</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Jellyfin</span>
+          <span class="tag">Networking</span>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <img src="images/proxmox.png" alt="Proxmox dashboard">
+        <h3 class="proj-title">Proxmox Virtualization Lab</h3>
+        <p class="proj-desc">
+          Multi-VM lab for learning virtualization, networking, snapshots,
+          and security testing.
+        </p>
+        <div class="tags">
+          <span class="tag status current">Current</span>
+          <span class="tag">Proxmox</span>
+          <span class="tag">VMs</span>
+          <span class="tag">Homelab</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- PLANNED PROJECTS -->
+  <div class="tab-content" id="planned">
+    <div class="grid projects">
+
+      <article class="card project-card">
+        <img src="images/soc.png" alt="SOC lab concept">
+        <h3 class="proj-title">Mini SOC Home Lab</h3>
+        <p class="proj-desc">
+          Planned SOC-style lab using logs, alerts, and basic SIEM tools.
+        </p>
+        <div class="tags">
+          <span class="tag status planned">Planned</span>
+          <span class="tag">SIEM</span>
+          <span class="tag">Logs</span>
+          <span class="tag">Blue Team</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- COMPLETED PROJECTS -->
+  <div class="tab-content" id="completed">
+    <div class="grid projects">
+
+      <article class="card project-card">
+        <img src="images/hid.png" alt="Raspberry Pi HID device">
+        <h3 class="proj-title">Raspberry Pi HID Device (Ethical Lab)</h3>
+        <p class="proj-desc">
+          Configured a Pi Zero W to emulate a keyboard for controlled,
+          educational security testing.
+        </p>
+        <div class="tags">
+          <span class="tag status done">Completed</span>
+          <span class="tag">Raspberry Pi</span>
+          <span class="tag">HID</span>
+          <span class="tag">Security</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- Styles specific to Projects -->
+  <style>
+    .project-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .project-tabs .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .project-tabs .tab.active {
+      background: linear-gradient(135deg, var(--accent), #9ad1ff);
+      color: #07101e;
+      border: none;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .project-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .tag.status {
+      font-weight: 700;
+    }
+
+    .tag.status.current {
+      background: rgba(78,227,161,0.15);
+      border-color: rgba(78,227,161,0.35);
+      color: #baf3d3;
+    }
+
+    .tag.status.planned {
+      background: rgba(118,166,255,0.15);
+      border-color: rgba(118,166,255,0.35);
+      color: #cfe0ff;
+    }
+
+    .tag.status.done {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.30);
+    }
+  </style>
+
+  <!-- Tabs JS -->
+  <script>
+    document.querySelectorAll('#projects .tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#projects .tab')
+          .forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('#projects .tab-content')
+          .forEach(c => c.classList.remove('active'));
+
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</section>
+
 
     <!-- About -->
     <section id="about" class="section">
