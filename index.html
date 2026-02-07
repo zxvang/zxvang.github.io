@@ -4,89 +4,238 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Zack Vang • Portfolio</title>
-  <meta name="description" content="Zack Vang – Cybersecurity, Software, and Homelab projects" />
+  <meta name="description" content="Zack Vang – Cybersecurity, IT, and Projects" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    :root {
-      --bg: #0b0f17;
-      --card: #101624;
-      --muted: #a6b0c3;
-      --text: #e7ecf5;
-      --accent: #7aa2ff;
-      --accent-2: #57e39b;
-      --ring: rgba(122,162,255,0.35);
+    :root{
+      --bg: #0b1220;
+      --panel: rgba(255,255,255,0.04);
+      --panel-2: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.10);
+      --text: #eaf0ff;
+      --muted: rgba(234,240,255,0.70);
+      --muted2: rgba(234,240,255,0.55);
+      --accent: #76a6ff;
+      --accent2: #4ee3a1;
+      --shadow: 0 18px 50px rgba(0,0,0,0.35);
+      --radius: 18px;
+      --ring: rgba(118,166,255,0.35);
     }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body {
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      background: radial-gradient(1200px 600px at 80% -10%, #142035 0%, transparent 60%), var(--bg);
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; margin:0; }
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
       color: var(--text);
-      line-height: 1.6;
+      background:
+        radial-gradient(900px 480px at 15% -10%, rgba(118,166,255,0.22), transparent 60%),
+        radial-gradient(800px 420px at 90% 0%, rgba(78,227,161,0.14), transparent 55%),
+        var(--bg);
+      line-height:1.55;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+
+    a{ color: var(--accent); text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+    .focus{ outline:none; }
+    .focus:focus-visible{ box-shadow: 0 0 0 6px var(--ring); border-radius: 12px; }
+
+    .container{ max-width: 1120px; margin: 0 auto; padding: 22px; }
+    .topbar{
+      position: sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px) saturate(160%);
+      background: linear-gradient(180deg, rgba(11,18,32,0.86), rgba(11,18,32,0.30));
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding: 14px 0;
+    }
+    .brand{
+      display:flex; flex-direction:column; gap:4px;
+    }
+    .brand strong{ font-size: 15px; letter-spacing: 0.2px; }
+    .brand span{ font-size: 12px; color: var(--muted2); }
+
+    nav{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    nav a{
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+      border-radius: 999px;
+    }
+    nav a:hover{ text-decoration:none; background: rgba(255,255,255,0.06); }
 
     /* Layout */
-    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
-    header.nav {
-      position: sticky; top: 0; z-index: 10;
-      backdrop-filter: saturate(160%) blur(6px);
-      background: linear-gradient(180deg, rgba(11,15,23,0.8), rgba(11,15,23,0.2));
-      border-bottom: 1px solid rgba(122,162,255,0.12);
+    main{ padding-top: 18px; }
+    .section{ padding: 18px 0; }
+    .section h2{
+      margin: 0 0 12px;
+      font-size: 18px;
+      letter-spacing: 0.2px;
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
-    .brand { font-weight: 700; letter-spacing: 0.3px; }
-    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
-    .nav-links a { padding: 6px 10px; border-radius: 10px; }
-    .nav-links a:hover { background: rgba(122,162,255,0.08); text-decoration: none; }
+    .grid{ display:grid; gap:16px; }
+    .two-col{ grid-template-columns: 1.25fr 0.75fr; align-items:start; }
+    @media (max-width: 960px){ .two-col{ grid-template-columns: 1fr; } }
 
-    .hero { padding: 56px 0 24px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; }
-    @media (max-width: 900px){ .hero { grid-template-columns: 1fr; } }
-    .chip { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:rgba(87,227,155,0.12); color: #baf3d3; font-size: 12px; border:1px solid rgba(87,227,155,0.28); }
-    .headline { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 12px 0 8px; }
-    .subhead { color: var(--muted); margin: 0 0 20px; }
-    .cta-row { display:flex; gap:14px; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; font-weight:600; border:1px solid rgba(122,162,255,0.3); }
-    .btn.primary { background: linear-gradient(135deg, var(--accent), #9ad1ff); color:#0b0f17; border:none; }
-    .btn.ghost { background: rgba(122,162,255,0.08); color: var(--text); }
-
-    .card { background: linear-gradient(180deg, rgba(16,22,36,0.9), rgba(16,22,36,0.7)); border:1px solid rgba(122,162,255,0.14); border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
-    .grid { display:grid; gap:18px; }
-    .grid.projects { grid-template-columns: repeat(3, 1fr); }
-    @media (max-width: 1000px){ .grid.projects { grid-template-columns: repeat(2, 1fr);} }
-    @media (max-width: 640px){ .grid.projects { grid-template-columns: 1fr; } }
-    .card h3 { margin: 0 0 6px; font-size: 18px; }
-    .card p { margin: 0 0 10px; color: var(--muted); }
-    .tagrow { display:flex; gap:8px; flex-wrap: wrap; margin-top: 10px; }
-    .tag { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: rgba(122,162,255,0.12); color: #cfe0ff; border: 1px solid rgba(122,162,255,0.28); }
-
-    section { padding: 28px 0; }
-    section h2 { font-size: 22px; margin: 0 0 12px; letter-spacing: 0.2px; }
-    .twocol { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
-    @media (max-width: 900px){ .twocol { grid-template-columns: 1fr; } }
-
-    footer { border-top: 1px solid rgba(122,162,255,0.12); color: var(--muted); padding: 32px 0 40px; margin-top: 40px; }
-    .footgrid { display:grid; gap: 18px; grid-template-columns: 2fr 1fr; }
-    @media (max-width: 900px){ .footgrid { grid-template-columns: 1fr; } }
-
-    .focus {
-      outline: none;
-      box-shadow: 0 0 0 0px var(--ring);
-      transition: box-shadow .18s ease;
+    .card{
+      background: linear-gradient(180deg, var(--panel), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
     }
-    .focus:focus-visible { box-shadow: 0 0 0 6px var(--ring); }
+    .card.header{
+      padding: 18px;
+    }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size: 12px;
+      color: #cfe0ff;
+      background: rgba(118,166,255,0.10);
+      border: 1px solid rgba(118,166,255,0.22);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .kdot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--accent2);
+      box-shadow: 0 0 0 4px rgba(78,227,161,0.14);
+    }
+
+    .title-row{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .title{
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.2px;
+    }
+    .subtitle{
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+    .cta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+    .btn.primary{
+      border: none;
+      background: linear-gradient(135deg, var(--accent), rgba(154,209,255,1));
+      color: #07101e;
+    }
+    .btn:hover{ text-decoration:none; background: rgba(255,255,255,0.06); }
+    .btn.primary:hover{ background: linear-gradient(135deg, rgba(154,209,255,1), var(--accent)); }
+
+    /* Highlights */
+    .metrics{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px){ .metrics{ grid-template-columns: 1fr; } }
+    .metric{
+      background: linear-gradient(180deg, var(--panel-2), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 16px;
+      padding: 12px;
+      min-height: 92px;
+    }
+    .metric .label{ font-size: 12px; color: var(--muted2); }
+    .metric .value{ margin-top: 8px; font-weight: 800; font-size: 16px; }
+    .metric .note{ margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+    /* Lists */
+    ul{ margin: 10px 0 0 18px; color: var(--muted); }
+    li{ margin: 6px 0; }
+
+    /* Certifications */
+    .pillrow{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 10px; }
+    .pill{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(78,227,161,0.25);
+      background: rgba(78,227,161,0.10);
+      color: #baf3d3;
+    }
+    .pill.blue{
+      border-color: rgba(118,166,255,0.22);
+      background: rgba(118,166,255,0.10);
+      color: #cfe0ff;
+    }
+
+    /* Projects */
+    .projects{ grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1040px){ .projects{ grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 640px){ .projects{ grid-template-columns: 1fr;} }
+
+    .proj-title{ margin: 0 0 6px; font-size: 16px; }
+    .proj-desc{ margin: 0; color: var(--muted); }
+    .tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 10px; }
+    .tag{
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: rgba(234,240,255,0.85);
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 26px;
+      padding: 24px 0 36px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted2);
+      font-size: 13px;
+    }
+    .foot{
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+
+    /* TryHackMe iframe sanity */
+    .thm-embed{
+      width: 100%;
+      min-height: 90px;
+      border: none;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.03);
+    }
   </style>
 </head>
+
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <div class="brand">Zajkub "Zack" Vang</div>
-      <nav class="nav-links">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <strong>Zajkub “Zack” Vang</strong>
+        <span>Cybersecurity • IT • CS @ UMKC • USMC Veteran</span>
+      </div>
+
+      <nav aria-label="Primary">
+        <a class="focus" href="#highlights">Highlights</a>
+        <a class="focus" href="#certs">Certifications</a>
         <a class="focus" href="#projects">Projects</a>
-        <a class="focus" href="#certs">Badges & Certs</a>
         <a class="focus" href="#about">About</a>
         <a class="focus" href="#contact">Contact</a>
       </nav>
@@ -94,101 +243,188 @@
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div>
-        <span class="chip">Cybersecurity • IT • Coding</span>
-        <h1 class="headline">
-          <em>“The more you sweat in peace, the less you bleed in war.”</em> – Norman Schwarzkopf
-        </h1>
-        <p class="subhead">I’m Zack — Computer Science B.S. Student at UMKC, USMC veteran. I put passion into my work for anything tech. This is a hub for my projects, write‑ups, and certs.</p>
-        <div class="cta-row">
-          <a class="btn primary focus" href="#projects">See projects</a>
-          <a class="btn ghost focus" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    <!-- Top Summary (NO quote / no big hero header vibe) -->
+    <section class="section">
+      <div class="card header">
+        <span class="kicker"><span class="kdot"></span> Available for IT / Cybersecurity roles • Kansas City</span>
+
+        <div class="title-row">
+          <div>
+            <h1 class="title">Portfolio & Certifications</h1>
+            <p class="subtitle">
+              I’m Zack — a Computer Science B.S. student at UMKC and a USMC veteran.
+              I build practical homelab + security projects and document what I learn.
+            </p>
+            <div class="cta">
+              <a class="btn primary focus" href="#certs">View certifications</a>
+              <a class="btn focus" href="#projects">View projects</a>
+              <a class="btn focus" href="https://github.com/zxvang" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn focus" href="https://www.linkedin.com/in/zajkub-vang/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="card">
-        <h3>Highlights</h3>
-        <ul>
-          <li>CompTIA A+ Certified; Studying Sec+/Net+/AWS Cloud Practitioner.</li>
-          <li>Coursework: C++/Python; Self-Study: MySQL</li>
-          <li>Ongoing Projects: Homelab Development, TryHackMe</li>
-        </ul>
+
+        <div class="metrics" id="highlights">
+          <div class="metric">
+            <div class="label">Top Certification</div>
+            <div class="value">CompTIA A+</div>
+            <div class="note">Core IT foundation + troubleshooting</div>
+          </div>
+          <div class="metric">
+            <div class="label">Current Focus</div>
+            <div class="value">Security / Networking</div>
+            <div class="note">Studying Sec+ / Net+ and building labs</div>
+          </div>
+          <div class="metric">
+            <div class="label">Core Skills</div>
+            <div class="value">Linux • Python • C++</div>
+            <div class="note">Automation, scripting, and systems</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="projects">
+    <!-- Certifications FIRST (emphasis) -->
+    <section id="certs" class="section">
+      <h2>Certifications & Badges</h2>
+      <div class="grid two-col">
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Active Certifications</h3>
+          <div class="pillrow" aria-label="Certifications">
+            <span class="pill">CompTIA A+</span>
+            <span class="pill blue">Ellis & Associates — First Aid/CPR</span>
+          </div>
+
+          <div style="margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08);">
+            <h3 style="margin:0 0 6px;">In Progress</h3>
+            <ul>
+              <li>CompTIA Security+</li>
+              <li>CompTIA Network+</li>
+              <li>AWS Cloud Practitioner</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;">TryHackMe</h3>
+          <p style="margin:0 0 10px; color:var(--muted);">
+            Live badge embed from my TryHackMe profile.
+          </p>
+          <iframe
+            class="thm-embed"
+            src="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=3860965"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            title="TryHackMe Badge"
+          ></iframe>
+
+          <div style="margin-top:12px; color:var(--muted2); font-size:12px;">
+            Tip: If the embed ever fails on GitHub Pages, you can replace this with a screenshot + link to your profile.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights (quick scan) -->
+    <section class="section">
+      <h2>Highlights</h2>
+      <div class="grid two-col">
+        <div class="card">
+          <h3 style="margin:0 0 8px;">What I bring</h3>
+          <ul>
+            <li>Hands-on troubleshooting + systems thinking (A+ + homelab).</li>
+            <li>Comfortable in Linux environments; building repeatable lab setups.</li>
+            <li>Security learning via TryHackMe + practical projects (documented).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Tools / Topics</h3>
+          <div class="tags" aria-label="Tools and Topics">
+            <span class="tag">Linux</span>
+            <span class="tag">Networking</span>
+            <span class="tag">VMs</span>
+            <span class="tag">Proxmox</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Python</span>
+            <span class="tag">C++</span>
+            <span class="tag">Security Labs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
       <h2>Projects</h2>
       <div class="grid projects">
         <article class="card">
-          <h3>Homelab: Jellyfin Media Server</h3>
-          <p>Repurposed HP laptop into a Linux box to hold a media server.</p>
-          <div class="tagrow">
+          <h3 class="proj-title">Homelab: Jellyfin Media Server</h3>
+          <p class="proj-desc">Repurposed hardware into a Linux box hosting Jellyfin; focused on reliability and documentation.</p>
+          <div class="tags">
             <span class="tag">Linux</span>
             <span class="tag">Jellyfin</span>
-            <span class="tag">Powershell</span>
+            <span class="tag">Networking</span>
           </div>
         </article>
+
         <article class="card">
-          <h3>HID Device</h3>
-          <p>Utilizing a Raspberry Pi Zero W, when to connected to a computer, it will run a script and act like a keyboard.</p>
-          <div class="tagrow">
+          <h3 class="proj-title">Raspberry Pi HID Device (Ethical Lab)</h3>
+          <p class="proj-desc">Configured a Pi Zero W to emulate a keyboard for controlled, educational security testing.</p>
+          <div class="tags">
             <span class="tag">Raspberry Pi</span>
-            <span class="tag">Github</span>
-            <span class="tag">Script</span>
+            <span class="tag">HID</span>
+            <span class="tag">Scripting</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 class="proj-title">Proxmox + VM Lab</h3>
+          <p class="proj-desc">Built a virtualization lab for learning: VMs, networking, snapshots, and repeatable environments.</p>
+          <div class="tags">
+            <span class="tag">Proxmox</span>
+            <span class="tag">VMs</span>
+            <span class="tag">Homelab</span>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="certs" class="twocol">
-      <div>
-        <h2>Badges & Certifications</h2>
-        <div class="card">
-          <h3>TryHackMe</h3>
-          <p>Live badge embed from my TryHackMe profile.</p>
-          <iframe src="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=3860965" style='border:none;'></iframe>
-          <div id="tryhackme-badge" style="margin-top: 8px;"></div>
-        </div>
-        <div class="card" style="margin-top: 12px;">
-          <h3>All Certifications (Active)</h3>
-          <ul>
-            <li>CompTIA - A+</li>
-            <li>Ellis & Associates - First Aid/CPR</li>
-          </ul>
-        </div>
-      </div>
-      <div>
-        <h2>About</h2>
-        <div id="about" class="card">
-          <p>I am a United States Marine Corps Veteran transitioning from a Logistics and Embarkation Specialist role into the tech industry. I built out my foundation by earning CompTIA's A+ certification. I am taking Computer Science courses to develop strong skills within coding. Finally with all of this I add TryHackMe courses to polish my skills within the Cyber Security realm.</p>
-        </div>
+    <!-- About -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="card">
+        <p style="margin:0; color:var(--muted);">
+          I’m a United States Marine Corps veteran transitioning from Logistics & Embarkation into IT/Cybersecurity.
+          I earned CompTIA A+ to build a strong technical foundation, and I’m completing a Computer Science B.S. at UMKC.
+          I reinforce what I learn through homelab projects and structured security practice (TryHackMe).
+        </p>
       </div>
     </section>
 
-    <section id="contact">
+    <!-- Contact -->
+    <section id="contact" class="section">
       <h2>Contact</h2>
-      <div class="grid">
-        <div class="card">
-          <p><strong>Email:</strong> <a href="mailto:zackvang25@gmail.com">zackvang25@gmail.com</a></p>
-          <p><strong>GitHub:</strong> <a href="https://github.com/zxvang" target="_blank" rel="noopener">github.com/zxvang</a></p>
-          <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/zajkub-vang/" target="_blank" rel="noopener">linkedin.com/in/zajkub-vang</a></p>
-        </div>
+      <div class="card">
+        <p style="margin:0 0 8px;"><strong>Email:</strong> <a class="focus" href="mailto:zackvang25@gmail.com">zackvang25@gmail.com</a></p>
+        <p style="margin:0 0 8px;"><strong>GitHub:</strong> <a class="focus" href="https://github.com/zxvang" target="_blank" rel="noopener">github.com/zxvang</a></p>
+        <p style="margin:0;"><strong>LinkedIn:</strong> <a class="focus" href="https://www.linkedin.com/in/zajkub-vang/" target="_blank" rel="noopener">linkedin.com/in/zajkub-vang</a></p>
       </div>
     </section>
 
     <footer>
-      <div class="footgrid">
-        <div>© <span id="year"></span> Zack Vang. Built with HTML/CSS. Hosted on GitHub Pages.</div>
-        <div style="text-align:right;">
-          <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">Back to top ↑</a>
-        </div>
+      <div class="foot">
+        <div>© <span id="year"></span> Zack Vang • Built with HTML/CSS • Hosted on GitHub Pages</div>
+        <div><a class="focus" href="#" id="toplink">Back to top ↑</a></div>
       </div>
     </footer>
   </main>
 
   <script>
-    // year stamp
     document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('toplink').addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   </script>
 </body>
 </html>
